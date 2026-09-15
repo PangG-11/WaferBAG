@@ -1,4 +1,4 @@
-# TabPFNAAMTwoModal
+# WaferBAGModal
 
 这是WaferBAG实现。
 
