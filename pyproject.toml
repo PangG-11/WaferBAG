@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tabpfnaamtwomodal"
+version = "0.1.0"
+description = "Standalone TabPFN plus two-modal AAM regressor extracted from MulTaBench"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.3.5",
+    "pandas==2.3.3",
+    "scikit-learn==1.6.1",
+    "tabpfn==7.1.1",
+    "torch==2.7.1",
+]
+
+[tool.setuptools]
+py-modules = ["tabpfnaamtwomodal"]
