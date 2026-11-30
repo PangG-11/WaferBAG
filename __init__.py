@@ -1,5 +1,10 @@
-"""Standalone TabPFNAAMTwoModal regression method."""
+from .model import WaferBAG, WaferBAGConfig
+from .tabular_extractor import TabPFNFeatureResult, TabPFNOOFConfig, TabPFNOOFFeatureExtractor
 
-from .tabpfnaamtwomodal import AAMConfig, TabPFNAAMTwoModal
-
-__all__ = ["AAMConfig", "TabPFNAAMTwoModal"]
+__all__ = [
+    "WaferBAG",
+    "WaferBAGConfig",
+    "TabPFNFeatureResult",
+    "TabPFNOOFConfig",
+    "TabPFNOOFFeatureExtractor",
+]

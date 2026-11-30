@@ -1,0 +1,71 @@
+{
+  "data_info": {
+    "dataset_name": "replace_with_dataset_name",
+    "wat_input_dim": 328,
+    "wat_feature_dim": 128,
+    "image_patch_count": 256,
+    "image_patch_dim": 384,
+    "target_name": "CP_yield",
+    "target_unit": "%",
+    "wat_feature_description": "Raw numeric WAT input; the runner creates leakage-safe five-fold TabPFN-v3 OOF features",
+    "image_feature_description": "Externally generated DINOv2 ViT-S/14 patch tokens without CLS token",
+    "target_transform": "none"
+  },
+  "splits": {
+    "train": {
+      "path": "data/waferbag/train.npz",
+      "wat_key": "wat_raw",
+      "image_key": "image_patch_features",
+      "target_key": "targets",
+      "group_key": "lot_ids"
+    },
+    "validation": {
+      "path": "data/waferbag/validation.npz",
+      "wat_key": "wat_raw",
+      "image_key": "image_patch_features",
+      "target_key": "targets"
+    },
+    "test": {
+      "path": "data/waferbag/test.npz",
+      "wat_key": "wat_raw",
+      "image_key": "image_patch_features",
+      "target_key": "targets"
+    }
+  },
+  "table_feature_extraction": {
+    "mode": "tabpfn_oof",
+    "n_splits": 4,
+    "pca_components": 128,
+    "n_estimators": 8,
+    "random_state": 42,
+    "categorical_features_indices": [],
+    "model_path": "env",
+    "device": "cuda",
+    "fit_mode": "fit_preprocessors",
+    "reuse_cache": true,
+    "cache_path": "results/waferbag_external/tabpfn_oof_features.npz"
+  },
+  "model": {
+    "hidden_dim": 128,
+    "image_tokens": 16,
+    "wat_tokens": 16,
+    "attention_heads": 4,
+    "gated_layers": 1,
+    "dropout": 0.1,
+    "temperature": 0.1,
+    "ffn_multiplier": 4
+  },
+  "training": {
+    "seed": 2022,
+    "device": "cuda",
+    "batch_size": 128,
+    "pretrain_epochs": 20,
+    "finetune_epochs": 100,
+    "pretrain_learning_rate": 0.0001,
+    "finetune_learning_rate": 0.0001,
+    "weight_decay": 0.00001,
+    "patience": 25
+  },
+  "output_dir": "results/waferbag_external"
+}
+
